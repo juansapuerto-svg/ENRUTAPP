@@ -1,0 +1,97 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+$enrutapp-primary: mat.define-palette(mat.$blue-palette, 700);
+$enrutapp-accent: mat.define-palette(mat.$orange-palette, 600);
+$enrutapp-warn: mat.define-palette(mat.$red-palette);
+
+$enrutapp-theme: mat.define-light-theme((
+  color: (
+    primary: $enrutapp-primary,
+    accent: $enrutapp-accent,
+    warn: $enrutapp-warn,
+  ),
+  typography: mat.define-typography-config(),
+  density: 0,
+));
+
+@include mat.all-component-themes($enrutapp-theme);
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Roboto', sans-serif;
+  background-color: #f5f5f5;
+}
+
+// Utilidades
+.page-container {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+
+  h1 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: #1a237e;
+  }
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.status-chip {
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  display: inline-block;
+
+  &.scheduled  { background: #e3f2fd; color: #1565c0; }
+  &.on_route   { background: #fff3e0; color: #e65100; }
+  &.delivered  { background: #e8f5e9; color: #2e7d32; }
+  &.cancelled  { background: #ffebee; color: #c62828; }
+  &.available  { background: #e8f5e9; color: #2e7d32; }
+  &.maintenance { background: #fff3e0; color: #e65100; }
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.error-message {
+  color: #c62828;
+  font-size: 0.875rem;
+  margin-top: 8px;
+}
+
+.mat-mdc-table {
+  width: 100%;
+}
+
+snack-bar-container.error-snack {
+  --mdc-snackbar-container-color: #c62828;
+}
+
+snack-bar-container.success-snack {
+  --mdc-snackbar-container-color: #2e7d32;
+}

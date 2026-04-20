@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "lluvias-web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["start", "--", "--port", "4200", "--host", "localhost"],
+      "cwd": "C:\\Users\\User\\OneDrive\\Desktop\\lluvias-app\\web",
+      "port": 4200
+    }
+  ]
+}
