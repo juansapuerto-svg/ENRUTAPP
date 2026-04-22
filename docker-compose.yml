@@ -1,0 +1,7 @@
+services:
+  base-de-datos:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: admin123
+    ports:
+      - "5432:5432"
